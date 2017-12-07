@@ -77,11 +77,10 @@ When functions are passed from Haxe to HL, they use the `vclosure*` type.
 
 If this is a static method (not a closure on an object instance), which you can check with `c->hasValue == 0` you can safely cast the `c->fun` ptr to the corresponding C function to call it. Since HashLink follows the platform C calling conventions, it should work directly.
 
-When calling more complex methods which might involves casting and closure instances, you can use the high level methods that will perform all the necessary coerces:
+When calling more complex methods which might involves casting and closure instances, you can use the high level method that will perform all the necessary coerces:
 
 ```C
 HL_API vdynamic *hl_dyn_call( vclosure *c, vdynamic **args, int nargs );
-HL_API void *hl_dyn_call_obj( vdynamic *obj, hl_type *ft, int hfield, void **args, vdynamic *ret );
 ```
 
 # HL Types
