@@ -15,3 +15,7 @@ On Linux:
 
 You can only use CMAKE
 
+# More
+
+Look at the various topics in the navigation menu on the right.
+
