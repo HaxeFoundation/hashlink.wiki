@@ -1,7 +1,3 @@
-Various technical topics regarding HashLink:
-
-# Building and Installing
-
 On Windows / Visual Studio 2015:
 - git clone
 - open hl.sln
@@ -14,8 +10,3 @@ On Linux:
 - `make install`
 
 You can only use CMAKE
-
-# More
-
-Look at the various topics in the navigation menu on the right.
-
