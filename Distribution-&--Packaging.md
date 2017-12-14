@@ -2,7 +2,7 @@ In order to package and distribute a HashLink application, you need to the follo
 
 - `hl.exe` which can safely be renamed to `YourGame.exe`
 - `libhl.dll` for the HL runtime
-- msvcr120.dll` (for the later use either `Windows/System32` for HL 64 bits or `Windows/SysWOW64` for HL 32)
+- `msvcr120.dll` (for the later use either `Windows/System32` for HL 64 bits or `Windows/SysWOW64` for HL 32)
 - `yourgame.hl` (compiled bytecode) to rename to `hlboot.dat` so it's automatically executed by `hl.exe`
 - the `.hdll` files you are using
   - `fmt.hdll` for PNG/JPG/ZIP/etc. support
