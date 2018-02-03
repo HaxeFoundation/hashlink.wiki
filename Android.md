@@ -74,6 +74,8 @@ target_compile_definitions(fmt
 )
 ```
 
+Also, the bundled libpng lacks ARM NEON optimization source file, so another define is required: `PNG_ARM_NEON_OPT=0`
+
 ---
 
 Some work has been started on calling Java from HashLink (through JNI): https://github.com/nadako/hljni
