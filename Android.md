@@ -34,8 +34,8 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         instance = this;
 
-        System.loadLibrary("hl");
-        System.loadLibrary("native-activity");
+        System.loadLibrary("hl"); // hl run-time (if build separately), other libs loaded similarly
+        System.loadLibrary("native-activity"); // application code (linked against the libs above)
 
         startHL();
     }
@@ -58,6 +58,20 @@ extern int main(int argc, char *argv[]); // assuming that haxe->hl/c entry point
 JNIEXPORT jstring JNICALL Java_com_example_native_1activity_MainActivity_startHL(JNIEnv* env, jobject thiz) {
 	main(0, NULL);
 }
+```
+
+---
+
+TurboJPEG (part of `fmt`) required setting `SIZEOF_SIZE_T` define to compile:
+
+```cmake
+include(CheckTypeSize)
+check_type_size(size_t SIZEOF_SIZE_T)
+
+target_compile_definitions(fmt
+    PRIVATE
+    SIZEOF_SIZE_T=${SIZEOF_SIZE_T}
+)
 ```
 
 ---
