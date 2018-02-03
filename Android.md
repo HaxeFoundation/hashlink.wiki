@@ -52,7 +52,8 @@ the `startHL` function is just something like this:
 
 ```c
 #include <jni.h>
-#include <hlc_main.c>
+
+extern int main(int argc, char *argv[]); // assuming that haxe->hl/c entry point is included (which includes hlc_main.c which includes the main function)
 
 JNIEXPORT jstring JNICALL Java_com_example_native_1activity_MainActivity_startHL(JNIEnv* env, jobject thiz) {
 	main(0, NULL);
