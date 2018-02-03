@@ -51,9 +51,11 @@ public class MainActivity extends Activity {
 the `startHL` function is just something like this:
 
 ```c
+#include <jni.h>
+#include <hlc_main.c>
+
 JNIEXPORT jstring JNICALL Java_com_example_native_1activity_MainActivity_startHL(JNIEnv* env, jobject thiz) {
-	main(0, NULL); // this is the `main` function from `hlc_main.c`
-	               // or it could be custom initialization code that calls `hl_entry_point`
+	main(0, NULL);
 }
 ```
 
