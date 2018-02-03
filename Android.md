@@ -56,3 +56,7 @@ JNIEXPORT jstring JNICALL Java_com_example_native_1activity_MainActivity_startHL
 	               // or it could be custom initialization code that calls `hl_entry_point`
 }
 ```
+
+---
+
+Some work has been started on calling Java from HashLink (through JNI): https://github.com/nadako/hljni
