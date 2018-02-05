@@ -79,3 +79,7 @@ Also, the bundled libpng lacks ARM NEON optimization source file, so another def
 ---
 
 Some work has been started on calling Java from HashLink (through JNI): https://github.com/nadako/hljni
+
+---
+
+Some comments from @rtissera on topic: https://github.com/HaxeFoundation/hashlink/issues/109#issuecomment-363055631
