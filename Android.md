@@ -82,4 +82,4 @@ Some work has been started on calling Java from HashLink (through JNI): https://
 
 ---
 
-Some comments from @rtissera on topic: https://github.com/HaxeFoundation/hashlink/issues/109#issuecomment-363055631
+Some comments from @rtissera on the topic: https://github.com/HaxeFoundation/hashlink/issues/109#issuecomment-363055631
