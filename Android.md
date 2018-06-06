@@ -8,7 +8,7 @@ To run on Android, what you have to do is compile HL runtime, supporting librari
 
 ---
 
-`minSdkVersion` should be at least `16`, otherwise you'll get `posix_memalign` undefined reference error
+`minSdkVersion` should be at least `17`, otherwise you'll get `posix_memalign` undefined reference error
 
 ---
 
