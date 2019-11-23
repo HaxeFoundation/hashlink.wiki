@@ -1,5 +1,7 @@
 It is possible to profile HL bytecode applications in order to get accurate CPU measurements.
 
+![picture](https://user-images.githubusercontent.com/1022912/69477479-12aaa080-0de7-11ea-8b3b-c1081127e2c5.png)
+
 # Sampling Profiler
 
 HashLink profiler is a sampling profiler. It runs as a separate thread that will capture the call stack of other VM threads N times per seconds. With a big N (10000 for example) this give you a 0.1 ms precision for a given measurement. If you measure over a long period of time a running program, for example if you capture a game frames, selecting several frames and looking at the average measurements will further improve the precision.
