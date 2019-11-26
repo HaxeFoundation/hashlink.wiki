@@ -50,9 +50,12 @@ hl.Profile.eventBytes(66, myBytesData); // insert event with bytes data
 While the profiler supports profiling several threads, the hl.Profile.event API is not thread safe, use with care.
 
 Also, the following special event code are already implemented:
-- `-1` : pause the profiler
-- `-2` : resume the profiler
-- `-3` : force generation of `hlprofile.dump` - don't wait for program exit
+- `-1` : pause the profiler for the current thread
+- `-2` : resume the profiler for the current thread
+- `-3` : clear all accumulated profile data
+- `-4` : pause the profiler for all threads
+- `-5` : resume the profiler for all threads
+- `-6` : force generation of `hlprofile.dump` - don't wait for program exit
 - `0` : insert end-of-frame, for games and other realtime applications
 
 # Requirements
