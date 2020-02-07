@@ -56,6 +56,7 @@ Also, the following special event code are already implemented:
 - `-4` : pause the profiler for all threads
 - `-5` : resume the profiler for all threads
 - `-6` : force generation of `hlprofile.dump` - don't wait for program exit
+- `-7` : allows to start the profiler setup, you can pass optional samplesCount (default: 1000)
 - `0` : insert end-of-frame, for games and other realtime applications
 
 # Requirements
