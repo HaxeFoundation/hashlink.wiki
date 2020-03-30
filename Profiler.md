@@ -61,4 +61,4 @@ Also, the following special event code are already implemented:
 
 # Requirements
 
-Profiler is introduced in HL 1.1 and only implemented for Windows so far, see `src/profile.c` to contribute other platforms.
+Profiler is introduced in HL 1.11 and only implemented for Windows so far, see `src/profile.c` to contribute other platforms.
