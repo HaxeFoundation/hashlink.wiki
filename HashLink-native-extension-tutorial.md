@@ -1,5 +1,3 @@
-# HashLink C/C++ extension tutorial
-
 I would like to share here my experience on how to write a C/C++ HashLink extension. My main sources of documentation were:
 * The original documentation from Nicolas Cannasse: [https://github.com/HaxeFoundation/hashlink/wiki/C-API-Documentation](https://github.com/HaxeFoundation/hashlink/wiki/C-API-Documentation)
 
