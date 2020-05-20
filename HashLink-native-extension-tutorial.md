@@ -172,7 +172,7 @@ class SimplexGenerator
     public static function generate(build_settings : Dynamic) : Dynamic {return null;}
 }
 ```
-However, the parameter and the returned value have a generic Dynamic type, and it can enhanced with a type declaration for both:
+However, the parameter and the returned value have a generic Dynamic type, and it can be enhanced with a type declaration for both:
 
 ```haxe
 // constraint the generic type Dynamic to the type T
