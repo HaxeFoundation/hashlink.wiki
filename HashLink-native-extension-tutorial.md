@@ -126,6 +126,79 @@ The metadata `@:hlNative("simplex")` indicates that the functions are defined in
 
 The class contains all functions defined in the extension, and a default function block (here `{return null;}`) needs to be defined, even if it won't be used.
 
+## Structure as function parameter and returned value
+
+In the previous example, the function parameters can be packed into a structure (it can be useful for example if too many parameters need to be passed to the extension). 
+
+On the C side, the function looks like this:
+
+```c
+HL_PRIM vbyte* HL_NAME(generate)(vdynamic* build_settings)
+{
+    Settings settings;
+
+    // get values of the keys "width" and "height" from the Haxe structure (C/C++ type: int, Haxe type: Int)
+    settings.width = hl_dyn_geti(build_settings, hl_hash_utf8("width"), &hlt_i32);
+    settings.height = hl_dyn_geti(build_settings, hl_hash_utf8("height"), &hlt_i32);
+
+    // get the value of key "ratio" (C/C++ type: double, Haxe Type: Float)
+    settings.ratio = hl_dyn_getd(build_settings, hl_hash_utf8("ratio"));
+    
+    ...
+```
+The function `hl_hash_utf8` creates an integer hashed value of a string.
+
+To return a structure to Haxe, a dynamic variable needs to be created and filled with keys/values:
+
+```c
+HL_PRIM vdynamic* HL_NAME(build)(vdynamic* build_settings)
+{
+    ...
+
+	vdynamic* obj = (vdynamic*)hl_alloc_dynobj();       // the cast is safe here as it's the way used in the HashLink standard library
+	hl_dyn_setp(obj, hl_hash_utf8("map"), &hlt_bytes, map);
+	hl_dyn_seti(obj, hl_hash_utf8("level"), &hlt_i32, level);
+
+	return obj;
+}
+```
+The [C API Documentation](https://github.com/HaxeFoundation/hashlink/wiki/C-API-Documentation) provides a list of all `hl_dyn_getXXX` and `hl_dyn_setXXX` functions.
+
+On the Haxe side, the extension declaration becomes:
+```haxe
+@:hlNative("isgen")
+class SimplexGenerator
+{
+    public static function generate(build_settings : Dynamic) : Dynamic {return null;}
+}
+```
+However, the parameter and the returned value have a generic Dynamic type, and it can enhanced with a type declaration for both:
+
+```haxe
+// constraint the generic type Dynamic to the type T
+abstract ExtDynamic<T>(Dynamic) from T to T {}
+
+// parameter structure
+typedef BuildSettings = {
+    width : Int,
+    height : Int,
+    ratio : Float
+}
+
+// returned structure
+typedef Simplex = {
+    map : hl.Bytes,
+    level : Int
+}
+
+@:hlNative("isgen")
+class SimplexGenerator
+{
+    public static function build(build_settings : ExtDynamic<BuildSettings>) : ExtDynamic<Simplex> {return null;}
+}
+```
+Here the function parameter and the returned value are still Dynamic, but constrained to a defined structure.
+
 ## HashLink/C compilation
 
 When the target is HashLink/C, the bytecodes are converted to plain C code. From this c code, a Visual Studio project can be created to compile it, or it can compiled directly on the command line. 
@@ -142,5 +215,3 @@ It can be debugged as a regular dll file. For this purpose, set the following De
 * Add the name of the compiled hl file in 'Command Arguments'
 
 * Set the path of the directory where is the hl compiled file in 'Working Directory'
-
-
