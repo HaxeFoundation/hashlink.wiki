@@ -155,11 +155,11 @@ HL_PRIM vdynamic* HL_NAME(build)(vdynamic* build_settings)
 {
     ...
 
-	vdynamic* obj = (vdynamic*)hl_alloc_dynobj();       // the cast is safe here as it's the way used in the HashLink standard library
-	hl_dyn_setp(obj, hl_hash_utf8("map"), &hlt_bytes, map);
-	hl_dyn_seti(obj, hl_hash_utf8("level"), &hlt_i32, level);
+    vdynamic* obj = (vdynamic*)hl_alloc_dynobj();       // the cast is safe here as it's the way used in the HashLink standard library
+    hl_dyn_setp(obj, hl_hash_utf8("map"), &hlt_bytes, map);
+    hl_dyn_seti(obj, hl_hash_utf8("level"), &hlt_i32, level);
 
-	return obj;
+    return obj;
 }
 ```
 The [C API Documentation](https://github.com/HaxeFoundation/hashlink/wiki/C-API-Documentation) provides a list of all `hl_dyn_getXXX` and `hl_dyn_setXXX` functions.
