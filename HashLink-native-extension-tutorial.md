@@ -3,7 +3,7 @@ I would like to share here my experience on how to write a C/C++ HashLink extens
 
 * An example found on GitHub: [https://github.com/josuigoa/hl-extension](https://github.com/josuigoa/hl-extension)
 
-## Why creating an HashLink extension?
+# Why creating an HashLink extension?
 
 I see at least 2 reasons:
 * Add a wrapper to an existing C/C++ library, so it can be used inside Haxe.
@@ -19,7 +19,7 @@ I wrote a little benchmarck [here](https://github.com/haddock7/hashlink_benchmar
 | HashLink | 16.76 | 4.32 |
 | Native Debug | 48.16 | 12.41 |
 
-## Create the Visual Studio project
+# Create the Visual Studio project
 
 I used Visual Studio on Windows to create my extension. First, create an empty project and change the following settings:
 * Set the 'Active solution platform' to x64 in the 'Configuration Manager'. That's important, because HashLink is a 64-bits application, thus it won't load a 32 bit extension.
@@ -30,26 +30,20 @@ I used Visual Studio on Windows to create my extension. First, create an empty p
 
 * Not mandatory but useful, add a Post-Build command to copy the target dll to the location where is the compiled hl project, and to rename it with an hdll file extension. Here is for example the command I used: `copy $(TargetDir)$(TargetFileName) ..\$(TargetName).hdll`
 
-## HashLink C interface file
+# HashLink C interface file
 
-This file should be a c file and not a c++ file, else this would cause issues when compiling with HashLink/C. 
-It has to include this HashLink header:
+The C/C++ file has to start with this:
 
 ```c
-#include <hl.h>
-```
-
-It contains all the function that will be exposed to Haxe. These functions look like this:
-
-```
-HL_PRIM <return_type> <project_name>_<function_name>(<arguments>);
-```
-Usually, a define is used to facilitate the function naming:
-
-```
 #define HL_NAME(n) <project_name>_##n
 
+#include <hl.h>
+```
+The macro on the first line must be defined before the inclusion of hl.h, because this header file relies on it.
 
+The rest of the file contains all the function that will be exposed to Haxe. These functions look like this:
+
+```
 HL_PRIM <return_type> HL_NAME(<function_name>)(<arguments>);
 ```
 Here is an example:
@@ -71,6 +65,8 @@ HL_PRIM vbyte* HL_NAME(generate)(int width, int height, int seed)
 `vbyte` is a type defined in hl.h, and in this example, the function returns a memory buffer allocated by the function `hl_alloc_bytes` from the HashLink C Api (also defined in hl.h). On the Haxe side, the returned data is here an object of type `hl.Bytes` (and not `haxe.Bytes`).
 
 The [C API Documentation](https://github.com/HaxeFoundation/hashlink/wiki/C-API-Documentation) provides a detailed list of allocation functions which work in conjunction with the Haxe garbage collector.
+
+Note that the snake case naming convention (lowercase with an underscore between words) has to be used for function names, else these functions won't be recognized when the extension will be loaded by HashLink.
 
 At the end of the c file, the exposed functions must have their signature being declared. Here is an example:
 ```c
@@ -109,7 +105,7 @@ Note that the Haxe `Float` is a 64 bits floating number and thus corresponds to 
 
 If a function has no argument, then the special macro `_NO_ARG` has to be used for the third part.
 
-## Haxe declaration
+# Haxe declaration
 
 A C/C++ extension needs to have a dedicated Haxe file to declare all functions created in the extension. It looks like this:
 
@@ -126,9 +122,57 @@ The metadata `@:hlNative("simplex")` indicates that the functions are defined in
 
 The class contains all functions defined in the extension, and a default function block (here `{return null;}`) needs to be defined, even if it won't be used.
 
-## Structure as function parameter and returned value
+Unlike the C/C++ extension, here the camel case naming convention (uppercase at the beginning of each word, except for the first one) has to be used when naming functions.
 
-In the previous example, the function parameters can be packed into a structure (it can be useful for example if too many parameters need to be passed to the extension). 
+# Passing parameters to the native function
+
+The type list shown above gives the basic types that can be passed to a native function. But more complex ones can be passed as well.
+
+## String
+
+`hl.h` already contains the definition of `vstring` which is a type for an HashLink string. Here is an example of how to use it:
+```c
+HL_PRIM bool HL_NAME(begin)(vstring* name) { ... }
+```
+`vstring` is defined as:
+```c
+typedef struct {
+	hl_type *t;
+	uchar *bytes;
+	int length;
+} vstring;
+```
+Note that `bytes` is a pointer on 16 bits unicode characters, so it needs to be converted if the extension uses UTF8.
+
+## Function
+
+An Hashlink function can be passed as a parameter. The function is passed as a closure like this example:
+```c
+HL_PRIM vdynamic* HL_NAME(initialize)(vclosure* render_fn) { ... }
+```
+The function signature has to use `_FUN` for this parameter and its own parameter has to be also present in the signature like this example:
+```c
+DEFINE_PRIM(_DYN, initialize, _FUN(_VOID, _DYN));
+```
+Here the native function `initialize` returns a dynamic type and takes a function as parameter which doesn't return anything (`_VOID`) and takes only one parameter, a dynamic (`_DYN`).
+
+If the function parameter isn't used immediately and stored in the extension to be called later, it needs to increment its reference counting, else the garbage collector might remove it. To do so, this function needs to be called:
+```c
+hl_add_root(&render_fn);
+```
+`hl_remove_root()` decrements its reference counting.
+
+To call the HashLink function:
+```
+vdynamic* args[1];
+args[0] = param;
+hl_dyn_call(render_fn, args, 1);
+```
+Here, in this example, `param` is a dynamic variable created with `hl_alloc_dynobj()` and filled with data (see below).
+
+## Structure
+
+The function parameters can be packed into a structure (it can be useful for example if too many parameters need to be passed to the extension). 
 
 On the C side, the function looks like this:
 
@@ -203,9 +247,7 @@ Here the function parameter and the returned value are still Dynamic, but constr
 
 When the target is HashLink/C, the bytecodes are converted to plain C code. From this c code, a Visual Studio project can be created to compile it, or it can compiled directly on the command line. 
 
-In both cases, the extension C/C++ code has to be statically linked, it won't be loaded as a dynamic dll. That's a major difference from the hashlink execution behavior.
-
-Also, if the extension interface file is a C++ file, then the hdll will be created and properly loaded by the HashLink VM. However, it will trigger a link error with HashLink/C. C++ and C code can be mixed within the extension, but the interface file needs to be a c file.
+The previous dll compilation has produced a dll file, and a lib file as well. This lib file needs to be linked to include the proper interface to the dll.
 
 ## Extension debugging
 
