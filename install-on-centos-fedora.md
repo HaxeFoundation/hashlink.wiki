@@ -17,5 +17,5 @@ install these dependent
 
 make & make install 
 
-and finally,you have copy all libhl* to  /lib64 
+and finally,you have copy all libhl* and *.hdll to  /lib64 
 
