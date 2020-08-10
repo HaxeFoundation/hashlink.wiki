@@ -19,10 +19,11 @@ install these dependent
 (centos 7)
 
 dnf install SDL2.x86_64 SDL2-devel.x86_64
+
 dnf install mesa-libGL-devel mesa-libGLU-devel 
 
 make & make install 
-
+----
 (fedora)
 
 and finally,you have copy all libhl* and *.hdll to  /lib64 
