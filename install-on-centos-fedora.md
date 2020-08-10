@@ -24,7 +24,6 @@ dnf install mesa-libGL-devel mesa-libGLU-devel
 
 make & make install 
 ----
-(fedora)
 
 and finally,you have copy all libhl* and *.hdll to  /lib64 
 
