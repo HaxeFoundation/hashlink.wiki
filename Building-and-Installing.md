@@ -7,7 +7,7 @@ On Windows / Visual Studio 2015:
 - compile
 
 On Linux:
-- install dependencies (see README)
+- install dependencies (see [README](https://github.com/HaxeFoundation/hashlink/blob/master/README.md))
 - `make all`
 - `make install`
 
