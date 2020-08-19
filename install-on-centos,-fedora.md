@@ -1,5 +1,5 @@
 
-install these dependent 
+install these dependencies
 
 * yum install dnf
 * dnf install libpng*
