@@ -40,7 +40,7 @@ The C/C++ file has to start with this:
 #include <hl.h>
 ```
 
-Note: when including a header that includes `stdbool.h` (or defines `true`, `false` and `bool`), include it *before* `hl.h`.
+Note: On older versions of hashlink (ie before https://github.com/HaxeFoundation/hashlink/commit/6405fe5055e3cd6c07e719c22b76df0bb01e66e8), when including a header that includes `stdbool.h` (or defines `true`, `false` and `bool`), include it *before* `hl.h`.
 Otherwise you might get confusing errors about mismatching function signatures (or other errors).
 
 The macro on the first line must be defined before the inclusion of hl.h, because this header file relies on it.
