@@ -1,6 +1,6 @@
 ## Working on Windows
 
-This adds the option to run a file with HashLink directly by right mouse click. (This spares opening the powershell or cmd.exe and can be especially convenient when using HashLink on a daily basis)
+This adds the option to run a file with HashLink directly by right mouse click. (This spares opening the powershell or cmd.exe and can be especially convenient when using HashLink on a daily basis.)
 
 
 1. Open your registry by pressing `windows`+`r` and type `regedit`. Then press OK/enter.
@@ -14,3 +14,6 @@ This adds the option to run a file with HashLink directly by right mouse click. 
 5. Under the newly created key "HashLink run" (step 3) add another key called "command"
 
 6. Click on the key created ("command") and on the right change the value to (e.g.) `"your\path\to\hashlink\hl.exe" "%1"`
+
+
+(Of course you can use the same approach to compile `.hxml` files directly by mouse with `"your\path\to\haxe\haxe.exe" "%1"`.)
