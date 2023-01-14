@@ -2,25 +2,25 @@ When you `#include <hl.h>` you get access to various HashLink API calls that can
 
 The full source is available [here](https://github.com/HaxeFoundation/hashlink/blob/master/src/hl.h)
 
-You can look at various examples on how it is used in [standard library](https://github.com/HaxeFoundation/hashlink/tree/master/src/std) and [additional libraries](https://github.com/HaxeFoundation/hashlink/tree/master/libs)
+You can look at various examples of how it is used in [standard library](https://github.com/HaxeFoundation/hashlink/tree/master/src/std) and [additional libraries](https://github.com/HaxeFoundation/hashlink/tree/master/libs)
 
 A few additional notes are following.
 
 # Memory allocation
 
-You can allocate different kind of memory in HashLink:
+You can allocate different kinds of memory in HashLink:
 
-- `hl_gc_alloc_noptr(size)` allows you to allocate "opaque" memory that should not contain any pointer. It is used for example for string representation or numerical arrays / binary data. It will not be scanned by garbage collector.
+- `hl_gc_alloc_noptr(size)` allows you to allocate "opaque" memory that should not contain any pointer. It is used for example for string representation or numerical arrays / binary data. It will not be scanned by the garbage collector.
 
-- `hl_gc_alloc_raw(size)` allocates memory that might contains HashLink pointers. For instance an array of 4 HL values. Please note that storing non memory pointers inside this memory (int or doubles for example) might have them mistaken for actual pointers to values in HL memory heap, creating false-positive memory leaks.
+- `hl_gc_alloc_raw(size)` allocates memory that might contain HashLink pointers. For instance an array of 4 HL values. Please note that storing non-memory pointers inside this memory (int or doubles for example) might have them mistaken for actual pointers to values in the HL memory heap, creating false-positive memory leaks.
 
 - `hl_gc_alloc_finalizer(size)` similar to hl_gc_alloc_noptr but the first pointer in the memory should be a `void finalize( void * )` function that will be called (unless NULL) when the memory block gets garbage collected. This can be useful to automatically release some underlying resources (closing files, deleting C++ objects, etc.) when it's no longer reachable from Haxe code.
 
-- `hl_gc_alloc(type,size)` this allocate memory for a given type. The first pointer in memory will store the `hl_type*` that will help the garbage collector scan its content. You rarely have to use this as objects are usually allocated on Haxe side.
+- `hl_gc_alloc(type, size)` allocates memory for a given type. The first pointer in memory will store the `hl_type*` that will help the garbage collector scan its content. You rarely have to use this as objects are usually allocated on the Haxe side.
 
 ### Allocating HL values
 
-The following methods allows you to allocate HL values instead of raw memory:
+The following methods allow you to allocate HL values instead of raw memory:
 
 ```C
 HL_API varray *hl_alloc_array( hl_type *t, int size );
@@ -37,7 +37,7 @@ HL_API vclosure *hl_alloc_closure_ptr( hl_type *fullt, void *fvalue, void *ptr )
 
 ### Preventing objects from being garbage collected
 
-If you store a HL value into a static var or into an object not reachable from another HL value, you need to make sure it is reachable by the garbage collector.
+If you store an HL value in a static var or into an object not reachable from another HL value, you need to make sure it is reachable by the garbage collector.
 
 This consists in adding a GC "root" that will be scanned.
 You can use `hl_add_root` to add such root, and `hl_remove_root` to remove it, such as the following example shows:
@@ -69,7 +69,7 @@ HL_API void hl_dyn_setd( vdynamic *d, int hfield, double v );
 ```
 
 The field is a hashed value that can be obtained using `hl_hash_utf8("myfield")`
-Is is necessary to pass the type that we read / write when we use a pointer or integer (see below).
+It is necessary to pass the type that we read / write when we use a pointer or integer (see below).
 
 # Calling Methods
 
@@ -77,7 +77,7 @@ When functions are passed from Haxe to HL, they use the `vclosure*` type.
 
 If this is a static method (not a closure on an object instance), which you can check with `c->hasValue == 0` you can safely cast the `c->fun` ptr to the corresponding C function to call it. Since HashLink follows the platform C calling conventions, it should work directly.
 
-When calling more complex methods which might involves casting and closure instances, you can use the high level method that will perform all the necessary coerces:
+When calling more complex methods which might involve casting and closure instances, you can use the high-level method that will perform all the necessary coerces:
 
 ```C
 HL_API vdynamic *hl_dyn_call( vclosure *c, vdynamic **args, int nargs );
