@@ -36,7 +36,7 @@ This will give you the following result:
 
 From here, you can analyse the results, select a specific frame range and see which function runs and where are the bottlenecks for optimization purposes.
 
-# Heaps Integratioon
+# Heaps Integration
 
 Compile with `-D hl-profile` to allow [Heaps.io](https://heaps.io) framework to display per-frame profiling. This uses the Profiler API detailed below.
 
