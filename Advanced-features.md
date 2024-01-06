@@ -52,8 +52,8 @@ In order to be able to define such type in Haxe/HL, you can use `@:packed` metad
     public var y : Float;
 }
 @:struct class Line {
-    @:packed public var start(default,never) : Line;
-    @:packed public var end(default,never) : Line;
+    @:packed public var start(default,never) : Point;
+    @:packed public var end(default,never) : Point;
 }
 ```
 
