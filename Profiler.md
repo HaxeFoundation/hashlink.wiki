@@ -22,7 +22,7 @@ If you are using the Visual Studio Code HashLink Debugger, you can also set `"pr
 
 # Displaying results
 
-The `hlprofile.dump` obtained cannot be exploited directly, it first needs to be analysed and converted into JSON format. In order to do this, compile the [ProfileGen](https://github.com/HaxeFoundation/hashlink/tree/master/other/haxelib/hlprof) Haxe project and run it with `hl profiler.hl </path/to/hlprofile.dump>`. It will transform the binary dump file into a JSON file that can be displayed. By default it overwrites the hlprofile.dump but you can add `-out profile.json` parameter to write it to another file.
+The `hlprofile.dump` obtained cannot be exploited directly, it first needs to be analysed and converted into JSON format. In order to do this, compile the [ProfileGen](https://github.com/HaxeFoundation/hashlink/blob/master/other/haxelib/hlprof/) Haxe project and run it with `hl profiler.hl </path/to/hlprofile.dump>`. It will transform the binary dump file into a JSON file that can be displayed. By default it overwrites the hlprofile.dump but you can add `-out profile.json` parameter to write it to another file.
 
 Once you have converted the `hlprofile.dump` to JSON, you can open it using Chrome Profiler.
 - open google chrome
