@@ -1,17 +1,19 @@
 # How to build
 
-On Windows / Visual Studio 2015:
+On Windows / Visual Studio:
 - git clone
+- install dependencies (see [README](https://github.com/HaxeFoundation/hashlink/blob/master/README.md))
 - open hl.sln
-- choose either Release / ReleaseVS2013 (requires VS2013 installed) - and either x32 or x64
+- choose Release - x64
 - compile
 
 On Linux:
+- git clone
 - install dependencies (see [README](https://github.com/HaxeFoundation/hashlink/blob/master/README.md))
 - `make all`
 - `make install`
 
-You can only use CMAKE
+You can also use CMAKE
 
 # How to install
 
