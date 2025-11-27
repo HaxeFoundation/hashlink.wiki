@@ -13,6 +13,7 @@ Other dependencies:
   - if you are using [Heaps](https://github.com/HeapsIO/heaps) you need `heaps.dll` `openal.hdll` `ui.hdll` `uv.hdll` as well as `OpenAL32.dll` (from [OpenAL Soft](http://kcat.strangesoft.net/openal.html))
   - if you are using SDL support (`-lib hlsdl`) you need `sdl.hdll` and `SDL2.dll`
   - if you are using DirectX support (`-lib hldx`) you need `directx.hdll` and `d3dcompiler_47.dll` (version 6.3, since version 10.x that comes with Windows 10 also requires Universal CRT)
+  - if you are using DirectX12 support (`-lib hldx -D dx12`) you need `directx.hdll`, `dx12.hdll`, `dxcompiler.dll` and `dxil.dll` (see https://github.com/microsoft/DirectXShaderCompiler/releases)
   - if you are using [Steam support](https://github.com/HeapsIO/hlsteam) you need `steam.hdll` `steam_api.dll` (from steamworks sdk) and `msvcp120.dll` (see remarks regarding msvcr120)
 
 You can change the exe icon using [rcedit](https://github.com/electron/rcedit) with the following command `rcedit YourGame.exe --set-icon myicon.ico`
